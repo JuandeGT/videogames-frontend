@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  app:
+    build: .
+    container_name: videogames-frontend
+    volumes:
+      - ./app:/var/www/html/app
+      - ./config/prod/virtualhosts/videogamesjuande.chickenkiller.com:/etc/nginx/sites-enabled/videogamesjuande.chickenkiller.com
+      - ./config/prod/virtualhosts/urls.js:/var/www/html/app/public_html/config/urls.js
+    ports:
+      - '80:80'
+    restart: always

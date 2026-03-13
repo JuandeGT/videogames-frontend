@@ -1,0 +1,13 @@
+version: '3.9'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: videogames-frontend
+    volumes:
+      - ./app:/var/www/html/app
+      - ./config/dev/virtualhosts/videogames.dev.com:/etc/nginx/sites-enabled/videogames.dev.com
+      - ./config/dev/virtualhosts/urls.js:/var/www/html/app/public_html/config/urls.js
+    ports:
+      - '80:80'
